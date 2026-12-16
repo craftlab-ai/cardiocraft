@@ -8,7 +8,8 @@ from pathlib import Path
 import sqlite3
 
 
-DEFAULT_DB_PATH = Path("data/processed/audit_log.sqlite3")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_DB_PATH = REPO_ROOT / "data" / "processed" / "audit_log.sqlite3"
 
 
 class AuditStore:
