@@ -2,7 +2,17 @@
 
 Open-source multi-disease 12-lead ECG detection from smartphone photos or printed ECGs, with input quality gating, automatic PII/header redaction, calibrated probabilities, and lead-level visual explainability. Part of [CraftLab AI](https://github.com/craftlab-ai).
 
-**Status: planning (Phase 0).** Architecture, clinical scope, UI specification, and phased roadmap live in [`docs/`](docs/).
+**Status: Phase 0–2 interactive prototype running.** Architecture, clinical scope, UI specification, and phased roadmap live in [`docs/`](docs/).
+
+## Quickstart (Local Prototype)
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+uvicorn api.main:app --reload
+```
+
+Open `http://127.0.0.1:8000` to upload a 12-lead ECG image, inspect automatic PII/header redaction, view the lead-level heatmap overlay, and test quality-gate rejections.
 
 > **Medical Disclaimer:** CardioCraft is a clinical decision-support and triage research tool. It is **not** a standalone medical diagnosis system and does not replace evaluation by a qualified physician.
 

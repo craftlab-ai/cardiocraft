@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioCraft — Apoio à Decisão em ECG (Protótipo)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <div>
+        <h1>CardioCraft</h1>
+        <p class="subtitle">Detecção Multi-Doença em ECG 12 Derivações · Protótipo v0.1</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="badge badge-warn">MODO PROTÓTIPO (BASELINE HEURÍSTICO)</span>
+      <span id="latencyBadge" class="badge badge-muted">Pronto</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Coluna Esquerda: Evidência Visual -->
+    <section class="panel left-panel">
+      <div class="panel-header">
+        <h2>Evidência Visual — ECG 12 Derivações</h2>
+        <div id="qcBadge" class="qc-badge qc-idle">Aguardando imagem</div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input id="fileInput" type="file" accept="image/*" hidden />
+        <div id="emptyState" class="empty-state">
+          <div class="upload-icon">ECG</div>
+          <h3>Envie uma foto ou imagem de ECG</h3>
+          <p>Arraste o arquivo JPG/PNG aqui ou clique para selecionar.<br />
+             O cabeçalho com dados do paciente e laudo impresso será redigido automaticamente.</p>
+          <button id="selectBtn" type="button" class="btn-primary">Selecionar imagem de ECG</button>
+        </div>
+
+        <div id="rejectState" class="reject-state hidden">
+          <h3>Imagem rejeitada pelo Controle de Qualidade</h3>
+          <p id="rejectMessage"></p>
+          <ul id="rejectReasons"></ul>
+          <button id="retryBtn" type="button" class="btn-primary">Enviar outra foto</button>
+        </div>
+
+        <div id="viewerState" class="viewer-state hidden">
+          <div class="ecg-canvas-wrap">
+            <img id="baseImg" class="ecg-img" alt="ECG anonimizado" />
+            <img id="heatImg" class="ecg-img overlay-img" alt="Mapa de calor Grad-CAM" />
+          </div>
+          <div class="viewer-controls">
+            <label class="opacity-control">
+              <span>Opacidade do Heatmap: <strong id="opacityVal">85%</strong></span>
+              <input id="opacitySlider" type="range" min="0" max="100" value="85" />
+            </label>
+            <div class="lead-legend" id="leadLegend">Derivações destacadas: —</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <button id="newUploadBtn" type="button" class="btn-secondary">Nova foto / Upload</button>
+        <span id="privacyStatus" class="privacy-pill">LGPD: aguardando redação</span>
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Resultado Clínico Calibrado -->
+    <section class="panel right-panel">
+      <div class="panel-header">
+        <h2>Resultado Clínico Calibrado</h2>
+        <span id="modelVersion" class="mono-meta">modelo: —</span>
+      </div>
+
+      <div id="topCard" class="top-card severity-idle">
+        <div class="top-card-label">HIPÓTESE PRINCIPAL</div>
+        <div id="topTitle" class="top-card-title">Envie um ECG para iniciar a análise</div>
+        <div id="topMetrics" class="top-card-metrics">
+          <span>Prob. calibrada: <strong>—</strong></span>
+          <span>VPP: <strong>—</strong></span>
+          <span>VPN: <strong>—</strong></span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Probabilidades Multi-Rótulo (6 classes)</h3>
+        <div id="barsContainer" class="bars-container">
+          <p class="muted">As probabilidades calibradas (Temperature Scaling) aparecerão aqui.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Explicação em Linguagem Clínica</h3>
+        <p id="clinicalExplanation" class="explanation-box">
+          Após o envio, o sistema exibirá as derivações de maior peso e o sanity check de ausência de vazamento do cabeçalho.
+        </p>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Aviso Regulatório Obrigatório:</strong> Ferramenta de apoio à decisão clínica e triagem em fase de protótipo.
+        <strong>Não substitui diagnóstico nem conduta médica.</strong>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
