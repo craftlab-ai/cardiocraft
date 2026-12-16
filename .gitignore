@@ -1,0 +1,49 @@
+# Datasets & medical images (NEVER version in git)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model weights & artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+mlruns/
+wandb/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/.next/
+frontend/dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
