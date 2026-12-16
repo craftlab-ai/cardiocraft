@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import cv2
-from fastapi.testclient import TestClient
 import numpy as np
+from fastapi.testclient import TestClient
 
 from api.main import app
 from src.preprocessing.quality import evaluate_quality
@@ -75,9 +75,15 @@ def test_api_predict_approved_and_rejected() -> None:
     assert resp.status_code == 200
     payload = resp.json()
     assert payload["status"] == "approved"
+    assert payload["is_trained_model"] is False
+    assert payload["is_calibrated"] is False
     assert payload["privacy"]["pii_redacted"] is True
     assert payload["privacy"]["header_leakage_score"] == 0.0
     assert len(payload["predictions"]) == 6
+    for pred in payload["predictions"]:
+        assert 0.0 <= pred["demo_score"] <= 1.0
+        assert pred["ppv"] is None
+        assert pred["npv"] is None
 
     # Blurry/blank small image -> 422
     bad_img = np.full((180, 180, 3), 120, dtype=np.uint8)

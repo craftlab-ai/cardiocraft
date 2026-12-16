@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+
 import cv2
 import numpy as np
 
@@ -110,11 +111,10 @@ def generate_explainability(
 
     top = prediction.top_finding
     clinical_explanation = (
-        f"[MODO PROTÓTIPO] Principal hipótese estimada: {top.name} "
-        f"(probabilidade calibrada {top.probability * 100:.1f}%). "
-        f"Maior ativação concentrada nas derivações {anatomical_summary}, "
-        f"com vazamento de atenção no cabeçalho redigido = {header_leakage:.3f} (sanity check aprovado). "
-        "Substitua pelo modelo ONNX treinado no PTB-XL (Fase 3) antes de qualquer uso clínico."
+        f"[DEMONSTRAÇÃO — SEM MODELO TREINADO] Classe com maior índice heurístico: {top.name} "
+        f"(índice ilustrativo {top.demo_score * 100:.1f}% — não é probabilidade clínica calibrada). "
+        f"O mapa sobreposto mostra apenas densidade de traçado nas regiões {anatomical_summary} "
+        "(não é Grad-CAM treinado). Probabilidades calibradas, VPP/VPN e Grad-CAM reais entram na Fase 3/4."
     )
 
     return ExplainabilityOutput(

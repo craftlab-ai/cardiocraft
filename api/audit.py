@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import sqlite3
-
+from datetime import datetime, timezone
+from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = REPO_ROOT / "data" / "processed" / "audit_log.sqlite3"
@@ -69,7 +68,7 @@ class AuditStore:
                     quality_score,
                     pii_redacted,
                     top.get("code"),
-                    top.get("probability"),
+                    top.get("demo_score"),
                     json.dumps(leads),
                     json.dumps(result.get("predictions", [])),
                 ),

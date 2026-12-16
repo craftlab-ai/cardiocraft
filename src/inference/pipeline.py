@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import time
 import uuid
+
 import cv2
 import numpy as np
 
@@ -64,11 +65,13 @@ class CardioCraftPipeline:
             "analysis_id": str(uuid.uuid4()),
             "model_version": prediction.model_version,
             "is_prototype": prediction.is_prototype,
-            "temperature": prediction.temperature,
+            "is_trained_model": prediction.is_trained_model,
+            "is_calibrated": prediction.is_calibrated,
             "latency_ms": latency_ms,
             "quality": quality.to_dict(),
             "privacy": {
                 "pii_redacted": redaction.pii_redacted,
+                "redaction_method": "fixed_header_footer_crop_demo",
                 "header_cut_y": redaction.header_cut_y,
                 "footer_cut_y": redaction.footer_cut_y,
                 "redacted_area_ratio": redaction.redacted_area_ratio,
@@ -81,6 +84,7 @@ class CardioCraftPipeline:
             "top_finding": prediction.top_finding.to_dict(),
             "predictions": [p.to_dict() for p in prediction.predictions],
             "explainability": {
+                "method": "trace_density_demo",
                 "highlighted_leads": xai.highlighted_leads,
                 "anatomical_summary": xai.anatomical_summary,
                 "clinical_explanation": xai.clinical_explanation,
@@ -90,7 +94,7 @@ class CardioCraftPipeline:
                 "heatmap_overlay": _encode_jpg_b64(xai.overlay_bgr),
             },
             "disclaimer": (
-                "Ferramenta de apoio à decisão clínica e triagem (protótipo de pesquisa). "
-                "Não substitui diagnóstico nem conduta médica."
+                "Demonstração de arquitetura sem modelo treinado. "
+                "Números exibidos são ilustrativos e não têm valor diagnóstico."
             ),
         }

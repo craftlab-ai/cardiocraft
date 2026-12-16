@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+
 import cv2
 import numpy as np
 
@@ -65,7 +66,7 @@ def normalize_ecg(traces_only_bgr: np.ndarray) -> NormalizedECG:
     normalized_bgr = cv2.cvtColor(cv2.merge([l_eq, a_ch, b_ch]), cv2.COLOR_LAB2BGR)
 
     # Isolate waveform ink (suppress pink/red paper grid via red channel dominance)
-    b_c, g_c, r_c = cv2.split(normalized_bgr)
+    _, _, r_c = cv2.split(normalized_bgr)
     # Dark ink is dark in the red channel as well; red grid lines stay bright in red channel
     inv_r = 255 - r_c
     _, trace_mask = cv2.threshold(inv_r, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)

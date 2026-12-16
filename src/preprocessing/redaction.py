@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+
 import cv2
 import numpy as np
 
@@ -19,8 +20,7 @@ class RedactionResult:
 
 def _estimate_header_boundary(image_bgr: np.ndarray) -> int:
     """Locate where the patient header / printed report ends and ECG traces begin."""
-    h, w = image_bgr.shape[:2]
-    gray = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY)
+    h, _ = image_bgr.shape[:2]
 
     # Isolate dark ink (traces + text) from colored millimeter grid
     b, g, r = cv2.split(image_bgr)
@@ -74,7 +74,7 @@ def redact_pii_and_header(image_bgr: np.ndarray) -> RedactionResult:
     label = "PII & LAUDO IMPRESSO REDIGIDOS AUTOMATICAMENTE (LGPD / ANTI-ATALHO)"
     font = cv2.FONT_HERSHEY_SIMPLEX
     scale = max(0.45, min(0.85, w / 1500.0))
-    thickness = max(1, int(round(scale * 2)))
+    thickness = max(1, round(scale * 2))
     (tw, th), _ = cv2.getTextSize(label, font, scale, thickness)
     tx = max(12, (w - tw) // 2)
     ty = max(th + 8, (header_cut_y + th) // 2)

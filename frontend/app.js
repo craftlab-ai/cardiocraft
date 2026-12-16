@@ -121,32 +121,30 @@ function renderApproved(data) {
   qcBadge.textContent = `Aprovada — nitidez ${data.quality.sharpness.toFixed(2)} · grade OK`;
   latencyBadge.textContent = `${data.latency_ms} ms`;
   modelVersion.textContent = data.model_version;
-  privacyStatus.textContent = `LGPD: PII redigida (${Math.round(data.privacy.redacted_area_ratio * 100)}% bordas) · leakage ${data.privacy.header_leakage_score}`;
+  privacyStatus.textContent = `Corte fixo de cabeçalho/rodapé (${Math.round(data.privacy.redacted_area_ratio * 100)}% — OCR pendente)`;
 
   baseImg.src = data.images.redacted_ecg;
   heatImg.src = data.images.heatmap_overlay;
   heatImg.style.opacity = String(Number(opacitySlider.value) / 100);
-  leadLegend.textContent = `Derivações destacadas: ${data.explainability.anatomical_summary}`;
+  leadLegend.textContent = `Maior densidade de traçado (demo): ${data.explainability.anatomical_summary}`;
 
   const top = data.top_finding;
   topCard.className = `top-card severity-${top.severity}`;
   topTitle.textContent = `${top.name}`;
   topMetrics.innerHTML = `
-    <span>Prob. calibrada: <strong>${(top.probability * 100).toFixed(1)}%</strong></span>
-    <span>Limiar clínico: <strong>${(top.threshold * 100).toFixed(0)}%</strong></span>
-    <span>VPP: <strong>${(top.ppv * 100).toFixed(1)}%</strong></span>
-    <span>VPN: <strong>${(top.npv * 100).toFixed(1)}%</strong></span>
+    <span>Índice heurístico (demo): <strong>${(top.demo_score * 100).toFixed(1)}%</strong></span>
+    <span>Calibração / VPP / VPN: <strong>indisponível (sem modelo treinado)</strong></span>
   `;
 
   barsContainer.innerHTML = "";
   data.predictions.forEach((p) => {
-    const pct = (p.probability * 100).toFixed(1);
+    const pct = (p.demo_score * 100).toFixed(1);
     const row = document.createElement("div");
     row.className = "bar-row";
     row.innerHTML = `
       <div class="bar-head">
         <span><strong>${p.code}</strong> — ${p.name}</span>
-        <span>${pct}% ${p.flagged ? "• acima do limiar" : ""}</span>
+        <span>${pct}% (demo)</span>
       </div>
       <div class="bar-track">
         <div class="bar-fill fill-${p.severity}" style="width: ${pct}%"></div>

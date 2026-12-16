@@ -16,7 +16,7 @@
       </div>
     </div>
     <div class="topbar-meta">
-      <span class="badge badge-warn">MODO PROTÓTIPO (BASELINE HEURÍSTICO)</span>
+      <span class="badge badge-warn">DEMONSTRAÇÃO — SEM MODELO TREINADO</span>
       <span id="latencyBadge" class="badge badge-muted">Pronto</span>
     </div>
   </header>
@@ -49,14 +49,14 @@
         <div id="viewerState" class="viewer-state hidden">
           <div class="ecg-canvas-wrap">
             <img id="baseImg" class="ecg-img" alt="ECG anonimizado" />
-            <img id="heatImg" class="ecg-img overlay-img" alt="Mapa de calor Grad-CAM" />
+            <img id="heatImg" class="ecg-img overlay-img" alt="Mapa de densidade de traçado (demo)" />
           </div>
           <div class="viewer-controls">
             <label class="opacity-control">
-              <span>Opacidade do Heatmap: <strong id="opacityVal">85%</strong></span>
+              <span>Mapa de densidade (demo): <strong id="opacityVal">85%</strong></span>
               <input id="opacitySlider" type="range" min="0" max="100" value="85" />
             </label>
-            <div class="lead-legend" id="leadLegend">Derivações destacadas: —</div>
+            <div class="lead-legend" id="leadLegend">Regiões com maior densidade: —</div>
           </div>
         </div>
       </div>
@@ -67,40 +67,39 @@
       </div>
     </section>
 
-    <!-- Coluna Direita: Resultado Clínico Calibrado -->
+    <!-- Coluna Direita: Resultado de Demonstração -->
     <section class="panel right-panel">
       <div class="panel-header">
-        <h2>Resultado Clínico Calibrado</h2>
+        <h2>Resultado de Demonstração (Não Treinado)</h2>
         <span id="modelVersion" class="mono-meta">modelo: —</span>
       </div>
 
       <div id="topCard" class="top-card severity-idle">
-        <div class="top-card-label">HIPÓTESE PRINCIPAL</div>
-        <div id="topTitle" class="top-card-title">Envie um ECG para iniciar a análise</div>
+        <div class="top-card-label">MAIOR ÍNDICE HEURÍSTICO (DEMO)</div>
+        <div id="topTitle" class="top-card-title">Envie um ECG para testar o pipeline</div>
         <div id="topMetrics" class="top-card-metrics">
-          <span>Prob. calibrada: <strong>—</strong></span>
-          <span>VPP: <strong>—</strong></span>
-          <span>VPN: <strong>—</strong></span>
+          <span>Índice demo: <strong>—</strong></span>
+          <span>Calibração / VPP / VPN: <strong>indisponível (requer treino Fase 3)</strong></span>
         </div>
       </div>
 
       <div class="section-block">
-        <h3>Probabilidades Multi-Rótulo (6 classes)</h3>
+        <h3>Índices Heurísticos por Classe (Demonstração)</h3>
         <div id="barsContainer" class="bars-container">
-          <p class="muted">As probabilidades calibradas (Temperature Scaling) aparecerão aqui.</p>
+          <p class="muted">Números ilustrativos da interface. Probabilidades calibradas entram após o treino no PTB-XL.</p>
         </div>
       </div>
 
       <div class="section-block">
-        <h3>Explicação em Linguagem Clínica</h3>
+        <h3>Resumo do Pipeline (Demonstração)</h3>
         <p id="clinicalExplanation" class="explanation-box">
-          Após o envio, o sistema exibirá as derivações de maior peso e o sanity check de ausência de vazamento do cabeçalho.
+          Após o envio, o sistema exibirá as regiões com maior densidade de traçado. Grad-CAM real e explicação clínica entram na Fase 4.
         </p>
       </div>
 
       <div class="disclaimer-box">
-        <strong>Aviso Regulatório Obrigatório:</strong> Ferramenta de apoio à decisão clínica e triagem em fase de protótipo.
-        <strong>Não substitui diagnóstico nem conduta médica.</strong>
+        <strong>Aviso Obrigatório:</strong> Demonstração técnica <strong>sem modelo de IA treinado</strong>.
+        Os valores exibidos são heurísticos/ilustrativos e <strong>não têm qualquer validade clínica ou diagnóstica</strong>.
       </div>
     </section>
   </main>
